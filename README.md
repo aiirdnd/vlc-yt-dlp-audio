@@ -7,13 +7,39 @@
 * **Без лишних зависимостей**: не требует сторонних JSON-библиотек и сложного парсинга.
 * **Логирование ошибок**: при сбое вывода потока сохраняет диагностику `yt-dlp` в `/tmp/vlc_ytdlp.log`.
 
-## Требования
-* **VLC Media Player** (версии 3.0+).
-* **yt-dlp** (для macOS рекомендуется установка через Homebrew: `brew install yt-dlp`).
+## Требования и установка yt-dlp
 
-## Установка
+Для работы скрипта необходимы **VLC Media Player** (версии 3.0+) и актуальная версия утилиты **yt-dlp**.
 
-### macOS (Apple Silicon / Homebrew)
+### 1. Установка yt-dlp
+
+#### macOS
+Рекомендуется установка через менеджер пакетов [Homebrew](https://brew.sh):
+```bash
+brew install yt-dlp
+```
+*(Для обновления уже установленной версии используйте `brew upgrade yt-dlp`).*
+
+#### Linux (Ubuntu / Debian и др.)
+Установите официальный бинарный файл в `/usr/local/bin/`:
+```bash
+sudo curl -L https://github.com -o /usr/local/bin/yt-dlp
+sudo chmod a+rx /usr/local/bin/yt-dlp
+```
+*(Или через `pipx install yt-dlp` / `python3 -m pip install -U yt-dlp`).*
+
+#### Windows
+Через встроенный менеджер пакетов `winget`:
+```powershell
+winget install yt-dlp.yt-dlp
+```
+*(Либо через Scoop: `scoop install yt-dlp`, или скачав `yt-dlp.exe` со страницы релизов GitHub и добавив путь к нему в системную переменную `PATH`).*
+
+---
+
+### 2. Установка скрипта в VLC
+
+#### macOS (Apple Silicon / Homebrew)
 1. Создайте папку для пользовательских скриптов VLC (если её нет) и скачайте `yt-dlp.lua`:
    ```bash
    mkdir -p ~/Library/Application\ Support/org.videolan.vlc/lua/playlist/
@@ -22,12 +48,12 @@
 2. Если ваш `yt-dlp` установлен не в `/opt/homebrew/bin/yt-dlp` (например, на Mac с процессором Intel путь `/usr/local/bin/yt-dlp`), откройте `yt-dlp.lua` и поправьте путь в строке `local cmd = ...`.
 3. Полностью перезапустите VLC (**Cmd + Q**).
 
-### Linux
+#### Linux
 1. Скопируйте `yt-dlp.lua` в каталог `~/.local/share/vlc/lua/playlist/`.
 2. Замените `/opt/homebrew/bin/yt-dlp` в файле `yt-dlp.lua` на `yt-dlp` (или `/usr/bin/yt-dlp`).
 3. Перезапустите VLC.
 
-### Windows
+#### Windows
 1. Скопируйте `yt-dlp.lua` в `%APPDATA%\vlc\lua\playlist\`.
 2. Убедитесь, что `yt-dlp.exe` добавлен в системную переменную `PATH`, и замените `/opt/homebrew/bin/yt-dlp` в скрипте на `yt-dlp` (а также замените `2>/tmp/vlc_ytdlp.log` на `2>NUL`).
 3. Перезапустите VLC.
@@ -41,4 +67,4 @@
 ```bash
 cat /tmp/vlc_ytdlp.log
 ```
-При ошибках доступа (HTTP 403 или требование подтвердить, что вы не бот) обновите `yt-dlp` (`brew upgrade yt-dlp`) или добавьте в команду внутри скрипта флаг `--cookies-from-browser chrome` (либо `safari` / `firefox`).
+При ошибках доступа (HTTP 403 или требование подтвердить, что вы не бот) обновите `yt-dlp` или добавьте в команду внутри скрипта флаг `--cookies-from-browser chrome` (либо `safari` / `firefox`).

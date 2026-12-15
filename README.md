@@ -17,7 +17,7 @@
 1. Создайте папку для пользовательских скриптов VLC (если её нет) и скачайте `yt-dlp.lua`:
    ```bash
    mkdir -p ~/Library/Application\ Support/org.videolan.vlc/lua/playlist/
-   curl -fsSL https://githubusercontent.com{USER_NAME}/vlc-yt-dlp-audio/main/yt-dlp.lua -o ~/Library/Application\ Support/org.videolan.vlc/lua/playlist/yt-dlp.lua
+   curl -fsSL https://raw.githubusercontent.com/aiirdnd/vlc-yt-dlp-audio/main/yt-dlp.lua -o ~/Library/Application\ Support/org.videolan.vlc/lua/playlist/yt-dlp.lua
    ```
 2. Если ваш `yt-dlp` установлен не в `/opt/homebrew/bin/yt-dlp` (например, на Mac с процессором Intel путь `/usr/local/bin/yt-dlp`), откройте `yt-dlp.lua` и поправьте путь в строке `local cmd = ...`.
 3. Полностью перезапустите VLC (**Cmd + Q**).

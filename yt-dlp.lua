@@ -13,20 +13,33 @@ end
 
 function parse()
     local url = vlc.access .. "://" .. vlc.path
-    local cmd = '/opt/homebrew/bin/yt-dlp -f bestaudio -g "' .. url .. '" 2>/tmp/vlc_ytdlp.log'
+    local cmd = '/opt/homebrew/bin/yt-dlp -f bestaudio --print "%(title)s" --print "%(url)s" "' .. url .. '" 2>/tmp/vlc_ytdlp.log'
 
     local file = io.popen(cmd, 'r')
     if not file then
         error("Не удалось запустить yt-dlp")
     end
 
-    local tracks = {}
-    for stream_url in file:lines() do
-        if stream_url ~= "" then
-            table.insert(tracks, { path = stream_url })
+    local lines = {}
+    for line in file:lines() do
+        if line ~= "" then
+            table.insert(lines, line)
         end
     end
     file:close()
+
+    local tracks = {}
+    for i = 1, #lines, 2 do
+        local track_title = lines[i]
+        local stream_url = lines[i + 1]
+        if stream_url then
+            table.insert(tracks, {
+                path  = stream_url,
+                name  = track_title,
+                title = track_title
+            })
+        end
+    end
 
     if #tracks == 0 then
         error("yt-dlp не вернул ссылку. Подробности в /tmp/vlc_ytdlp.log")

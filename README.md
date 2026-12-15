@@ -4,6 +4,7 @@
 
 ## Особенности
 * **Только звук (`-f bestaudio`)**: экономит трафик и ресурсы, подходит для фонового прослушивания музыки, лекций и подкастов в VLC.
+* **Метаданные в плейлисте**: автоматически подтягивает название видео и имя автора (канала) в таблицу плейлиста VLC.
 * **Без лишних зависимостей**: не требует сторонних JSON-библиотек и сложного парсинга.
 * **Логирование ошибок**: при сбое вывода потока сохраняет диагностику `yt-dlp` в `/tmp/vlc_ytdlp.log`.
 
@@ -14,7 +15,7 @@
 ### 1. Установка yt-dlp
 
 #### macOS
-Рекомендуется установка через менеджер пакетов [Homebrew](https://brew.sh):
+Рекомендуется установка через [Homebrew](https://brew.sh):
 ```bash
 brew install yt-dlp
 ```
@@ -26,18 +27,16 @@ brew install yt-dlp
 sudo curl -L https://github.com -o /usr/local/bin/yt-dlp
 sudo chmod a+rx /usr/local/bin/yt-dlp
 ```
-*(Или через `pipx install yt-dlp` / `python3 -m pip install -U yt-dlp`).*
 
 #### Windows
 Через встроенный менеджер пакетов `winget`:
 ```powershell
 winget install yt-dlp.yt-dlp
 ```
-*(Либо через Scoop: `scoop install yt-dlp`, или скачав `yt-dlp.exe` со страницы релизов GitHub и добавив путь к нему в системную переменную `PATH`).*
 
 ---
 
-### 2. Установка скрипта в VLC
+### 2. Установка и обновление скрипта в VLC
 
 #### macOS (Apple Silicon / Homebrew)
 1. Создайте папку для пользовательских скриптов VLC (если её нет) и скачайте `yt-dlp.lua`:

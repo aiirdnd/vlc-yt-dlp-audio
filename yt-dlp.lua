@@ -13,7 +13,7 @@ end
 
 function parse()
     local url = vlc.access .. "://" .. vlc.path
-    local cmd = '/opt/homebrew/bin/yt-dlp -f bestaudio --print "%(title)s" --print "%(url)s" "' .. url .. '" 2>/tmp/vlc_ytdlp.log'
+    local cmd = '/opt/homebrew/bin/yt-dlp -f bestaudio --print "%(title)s" --print "%(uploader)s" --print "%(url)s" "' .. url .. '" 2>/tmp/vlc_ytdlp.log'
 
     local file = io.popen(cmd, 'r')
     if not file then
@@ -29,14 +29,16 @@ function parse()
     file:close()
 
     local tracks = {}
-    for i = 1, #lines, 2 do
+    for i = 1, #lines, 3 do
         local track_title = lines[i]
-        local stream_url = lines[i + 1]
+        local track_author = lines[i + 1]
+        local stream_url = lines[i + 2]
         if stream_url then
             table.insert(tracks, {
-                path  = stream_url,
-                name  = track_title,
-                title = track_title
+                path   = stream_url,
+                name   = track_title,
+                title  = track_title,
+                artist = track_author
             })
         end
     end
